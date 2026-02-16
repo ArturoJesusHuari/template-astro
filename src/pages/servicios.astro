@@ -1,0 +1,213 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const services = [
+  {
+    category: "01",
+    title: "Branding & Identidad",
+    desc: "Creamos lenguajes visuales que cuentan historias. Desde logotipos hasta manuales de marca completos que resuenan con tu audiencia.",
+    features: [
+      "Diseño de Logotipo",
+      "Paleta de Colores",
+      "Tipografía Mockups",
+      "Estrategia de Marca",
+    ],
+  },
+  {
+    category: "02",
+    title: "Diseño Web UI/UX",
+    desc: "Interfaces intuitivas centradas en el usuario. Priorizamos la usabilidad y la estética para convertir visitantes en clientes fieles.",
+    features: [
+      "Prototipado",
+      "User Experience",
+      "Interfaces Modernas",
+      "Diseño Responsivo",
+    ],
+  },
+  {
+    category: "03",
+    title: "Desarrollo Web",
+    desc: "Sitios web de alto rendimiento construidos con las últimas tecnologías. Velocidad, seguridad y escalabilidad garantizadas.",
+    features: ["Astro JS", "Optimización SEO", "Web Apps", "CMS Headless"],
+  },
+  {
+    category: "04",
+    title: "E-commerce",
+    desc: "Soluciones de venta en línea que impulsan resultados. Experiencias de compra fluidas y seguras para tu negocio.",
+    features: [
+      "Pagos Seguros",
+      "Gestión de Stock",
+      "Shopify / Custom",
+      "Analítica",
+    ],
+  },
+  {
+    category: "05",
+    title: "Marketing Digital",
+    desc: "Estrategias para aumentar tu visibilidad online y atraer tráfico cualificado hacia tu plataforma digital.",
+    features: ["SEO / SEM", "Contenido Web", "Social Media", "Email Marketing"],
+  },
+  {
+    category: "06",
+    title: "Mantenimiento",
+    desc: "Soporte continuo para asegurar que tu sitio web esté siempre actualizado, seguro y funcionando al 100%.",
+    features: [
+      "Actualizaciones",
+      "Seguridad",
+      "Copias de Seguridad",
+      "Optimización",
+    ],
+  },
+];
+
+const processSteps = [
+  {
+    number: "I",
+    title: "Descubrimiento",
+    desc: "Entendemos tus objetivos, audiencia y desafíos únicos.",
+  },
+  {
+    number: "II",
+    title: "Concepto",
+    desc: "Ideamos y diseñamos la arquitectura de la solución.",
+  },
+  {
+    number: "III",
+    title: "Creación",
+    desc: "Desarrollamos con precisión y atención al detalle.",
+  },
+  {
+    number: "IV",
+    title: "Entrega",
+    desc: "Lanzamos, optimizamos y aseguramos el éxito.",
+  },
+];
+---
+
+<Layout
+  title="Servicios | Minimalist Studio"
+  description="Explora nuestras soluciones de diseño y desarrollo digital."
+>
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 md:py-32">
+    <div class="max-w-4xl">
+      <h1
+        class="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9] text-black mb-10"
+      >
+        Soluciones <br /> con <span class="text-gray-300">propósito.</span>
+      </h1>
+      <p
+        class="text-xl md:text-2xl text-gray-500 font-light leading-relaxed mb-12 max-w-2xl"
+      >
+        Ofrecemos un espectro completo de servicios digitales diseñados para
+        elevar tu marca y optimizar tu presencia en el mundo digital.
+      </p>
+    </div>
+  </section>
+
+  <!-- Detailed Services Grid -->
+  <section class="bg-gray-50/50 py-32 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20"
+      >
+        {
+          services.map((service) => (
+            <div class="group flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400 mb-8 block">
+                {service.category}
+              </span>
+              <h3 class="text-3xl font-bold mb-6 text-black group-hover:translate-x-2 transition-transform duration-500">
+                {service.title}
+              </h3>
+              <p class="text-gray-500 font-light leading-relaxed mb-8 text-lg">
+                {service.desc}
+              </p>
+              <ul class="mt-auto space-y-3">
+                {service.features.map((feature) => (
+                  <li class="flex items-center gap-3 text-sm text-gray-400 font-medium">
+                    <div class="w-1.5 h-1.5 bg-gray-200 rounded-full" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-10 w-full h-[1px] bg-gray-200 group-hover:bg-black transition-colors duration-500" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Process Section -->
+  <section class="py-32 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div
+        class="flex flex-col md:flex-row justify-between items-end gap-8 mb-24"
+      >
+        <div class="max-w-xl">
+          <h2
+            class="text-sm font-bold uppercase tracking-[0.3em] text-gray-400 mb-6"
+          >
+            Metodología
+          </h2>
+          <p class="text-4xl md:text-5xl font-bold tracking-tight text-black">
+            Cómo damos vida a tus proyectos.
+          </p>
+        </div>
+        <div class="h-[1px] flex-grow bg-gray-200 hidden md:block mb-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+        {
+          processSteps.map((step) => (
+            <div class="relative group">
+              <span class="text-7xl font-bold text-gray-50 mb-8 block absolute -top-10 -left-4 -z-10 group-hover:text-gray-100 transition-colors duration-500">
+                {step.number}
+              </span>
+              <h4 class="text-xl font-bold mb-4 text-black">{step.title}</h4>
+              <p class="text-gray-500 font-light leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section
+    class="py-32 bg-black text-white rounded-[3rem] mx-6 lg:mx-12 mb-20 shadow-2xl overflow-hidden relative"
+  >
+    <!-- Decoración sutil -->
+    <div
+      class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"
+    >
+    </div>
+    <div
+      class="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2"
+    >
+    </div>
+
+    <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+      <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-12">
+        Llevemos tu marca al <br /> siguiente nivel.
+      </h2>
+      <div class="flex flex-col items-center gap-10">
+        <a
+          href="/contact"
+          class="px-12 py-5 bg-white text-black text-sm font-bold uppercase tracking-widest rounded-full hover:bg-gray-100 transition-all active:scale-95 shadow-xl"
+        >
+          Iniciar Proyecto
+        </a>
+        <a
+          href="mailto:hola@minimalist.studio"
+          class="text-xl md:text-2xl font-light text-gray-400 hover:text-white transition-colors duration-300 border-b border-gray-800 hover:border-white pb-2"
+        >
+          hola@minimalist.studio
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

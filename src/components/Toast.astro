@@ -1,0 +1,100 @@
+---
+
+---
+
+<div
+  id="toast"
+  class="fixed bottom-8 right-8 z-[100] translate-y-20 opacity-0 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
+>
+  <div
+    class="bg-black text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 min-w-[320px]"
+  >
+    <div id="toast-icon" class="flex-shrink-0">
+      <svg
+        class="w-6 h-6 text-green-400"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 13l4 4L19 7"></path>
+      </svg>
+    </div>
+    <div class="flex-grow">
+      <p id="toast-message" class="text-sm font-medium tracking-wide">
+        Mensaje enviado con éxito
+      </p>
+    </div>
+    <button
+      id="close-toast"
+      class="text-gray-400 hover:text-white transition-colors"
+      aria-label="Cerrar notificación"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  class ToastManager {
+    private element: HTMLElement | null;
+    private messageElement: HTMLElement | null;
+    private timeout: number | undefined;
+
+    constructor() {
+      this.element = document.getElementById("toast");
+      this.messageElement = document.getElementById("toast-message");
+
+      const closeBtn = document.getElementById("close-toast");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => this.hide());
+      }
+    }
+
+    show(message: string, duration = 5000) {
+      if (!this.element || !this.messageElement) return;
+
+      if (this.timeout) {
+        clearTimeout(this.timeout);
+      }
+
+      this.messageElement.textContent = message;
+      this.element.classList.remove(
+        "translate-y-20",
+        "opacity-0",
+        "pointer-events-none",
+      );
+
+      this.timeout = window.setTimeout(() => {
+        this.hide();
+      }, duration);
+    }
+
+    hide() {
+      if (!this.element) return;
+      this.element.classList.add(
+        "translate-y-20",
+        "opacity-0",
+        "pointer-events-none",
+      );
+    }
+  }
+
+  // Initialize and attach to window for global access
+  const toast = new ToastManager();
+  (window as any).showToast = (message: string) => toast.show(message);
+</script>

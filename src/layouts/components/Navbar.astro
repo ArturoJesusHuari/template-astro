@@ -1,0 +1,236 @@
+---
+const navItems = [
+  { name: "Inicio", href: "/" },
+  { name: "Servicios", href: "/servicios" },
+];
+---
+
+<header>
+  <nav
+    id="main-nav"
+    class="fixed top-0 left-0 w-full z-[1000] bg-white md:bg-white/80 md:backdrop-blur-xl border-b border-gray-100 transition-all duration-300"
+  >
+    <div
+      class="max-w-7xl mx-auto px-6 lg:px-12 h-20 md:h-24 flex justify-between items-center"
+    >
+      <div class="flex-shrink-0 relative z-[110]">
+        <a
+          href="/"
+          class="group text-2xl font-bold tracking-tighter text-black flex items-center gap-3 transition-transform duration-300 active:scale-95"
+        >
+          <div
+            class="w-10 h-10 bg-black flex items-center justify-center rounded-xl transition-all duration-500 group-hover:rotate-[360deg] group-hover:bg-gray-800"
+          >
+            <span class="text-white text-lg">A</span>
+          </div>
+          <span class="hidden sm:block">MINIMALIST</span>
+        </a>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-10">
+        <div class="flex items-center gap-8">
+          {
+            navItems.map((item) => (
+              <a
+                href={item.href}
+                class="text-[20px] font-thin text-gray-500 hover:text-black transition-all duration-300 relative group"
+              >
+                {item.name}
+                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full" />
+              </a>
+            ))
+          }
+        </div>
+        <div class="h-6 w-[1px] bg-gray-200"></div>
+        <a
+          href="/contact"
+          class="px-8 py-3 text-[19px] font-light text-white bg-black rounded-full hover:bg-gray-800 hover:shadow-2xl hover:shadow-black/20 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-300 shadow-xl shadow-black/10"
+        >
+          Comenzar
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden relative z-[110]">
+        <button
+          type="button"
+          class="w-12 h-12 flex flex-col items-center justify-center rounded-full bg-black text-white hover:bg-gray-800 transition-all duration-300 active:scale-90 shadow-xl shadow-black/20"
+          id="mobile-menu-button"
+          aria-label="Toggle Menu"
+        >
+          <div
+            class="flex flex-col gap-1.5 transition-all duration-300"
+            id="burger-container"
+          >
+            <span
+              class="block w-6 h-0.5 bg-white transition-all duration-300 origin-center"
+              id="line-1"></span>
+            <span
+              class="block w-6 h-0.5 bg-white transition-all duration-300 origin-center"
+              id="line-2"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Modal (Full Screen Overlay) -->
+  <div
+    class="fixed inset-0 z-[999] bg-white md:hidden opacity-0 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.85,0,0.15,1)]"
+    id="mobile-menu-modal"
+  >
+    <!-- Background Design Element -->
+    <div
+      class="absolute top-0 right-0 -z-10 w-full h-full overflow-hidden opacity-50"
+    >
+      <div
+        class="absolute -top-[10%] -right-[10%] w-[70%] h-[70%] bg-gray-100 rounded-full blur-3xl opacity-30"
+      >
+      </div>
+      <div
+        class="absolute -bottom-[10%] -left-[10%] w-[50%] h-[50%] bg-gray-50 rounded-full blur-3xl opacity-20"
+      >
+      </div>
+    </div>
+
+    <div
+      class="h-full flex flex-col items-center justify-center px-8 text-center"
+    >
+      <div class="flex flex-col space-y-4 w-full max-w-sm">
+        <span
+          class="text-xs font-bold text-gray-400 uppercase tracking-[0.3em] mb-4 opacity-0 scale-90 transition-all duration-500 delay-100"
+          id="mobile-nav-title">Menú Principal</span
+        >
+
+        <div class="flex flex-col gap-2">
+          {
+            navItems.map((item, index) => (
+              <a
+                href={item.href}
+                class="mobile-nav-link group block py-4 transition-all duration-700 translate-y-8 opacity-0"
+                style={`transition-delay: ${200 + index * 100}ms`}
+              >
+                <span class="text-5xl font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors duration-300">
+                  {item.name}
+                </span>
+                <div class="h-1 w-0 bg-black mx-auto mt-2 transition-all duration-500 group-hover:w-full md:hidden" />
+              </a>
+            ))
+          }
+        </div>
+
+        <div
+          class="pt-12 translate-y-8 opacity-0 transition-all duration-700 delay-[600ms]"
+          id="mobile-menu-footer"
+        >
+          <a
+            href="/contact"
+            class="inline-block px-10 py-5 text-xl font-bold text-white bg-black rounded-2xl shadow-2xl hover:bg-gray-900 active:scale-95 transition-all duration-300 w-full"
+          >
+            Empezar Proyecto
+          </a>
+
+          <div class="mt-12 flex justify-center gap-8 text-gray-400">
+            <a
+              href="#"
+              class="text-sm font-semibold hover:text-black transition-colors"
+              >IG</a
+            >
+            <a
+              href="#"
+              class="text-sm font-semibold hover:text-black transition-colors"
+              >LI</a
+            >
+            <a
+              href="#"
+              class="text-sm font-semibold hover:text-black transition-colors"
+              >TW</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const nav = document.getElementById("main-nav");
+    const button = document.getElementById("mobile-menu-button");
+    const modal = document.getElementById("mobile-menu-modal");
+    const line1 = document.getElementById("line-1");
+    const line2 = document.getElementById("line-2");
+    const navLinks = document.querySelectorAll(".mobile-nav-link");
+    const navTitle = document.getElementById("mobile-nav-title");
+    const menuFooter = document.getElementById("mobile-menu-footer");
+
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+
+      if (isOpen) {
+        // Open
+        nav?.classList.remove("bg-white");
+        nav?.classList.add("bg-transparent", "border-transparent");
+        modal?.classList.remove("opacity-0", "pointer-events-none");
+        modal?.classList.add("opacity-100");
+
+        // Animate Burger to X
+        line1?.classList.add("rotate-45", "translate-y-[4px]");
+        line2?.classList.add("-rotate-45", "-translate-y-[4px]");
+
+        // Animate Title
+        navTitle?.classList.remove("opacity-0", "scale-90");
+        navTitle?.classList.add("opacity-100", "scale-100");
+
+        // Animate Links
+        navLinks.forEach((link) => {
+          link.classList.remove("translate-y-8", "opacity-0");
+          link.classList.add("translate-y-0", "opacity-100");
+        });
+
+        // Animate Footer
+        menuFooter?.classList.remove("translate-y-8", "opacity-0");
+        menuFooter?.classList.add("translate-y-0", "opacity-100");
+
+        document.body.style.overflow = "hidden";
+      } else {
+        // Close
+        nav?.classList.add("bg-white");
+        nav?.classList.remove("bg-transparent", "border-transparent");
+        modal?.classList.add("opacity-0", "pointer-events-none");
+        modal?.classList.remove("opacity-100");
+
+        // Animate Burger back to original
+        line1?.classList.remove("rotate-45", "translate-y-[4px]");
+        line2?.classList.remove("-rotate-45", "-translate-y-[4px]");
+
+        // Reset Title
+        navTitle?.classList.add("opacity-0", "scale-90");
+        navTitle?.classList.remove("opacity-100", "scale-100");
+
+        // Reset Links
+        navLinks.forEach((link) => {
+          link.classList.add("translate-y-8", "opacity-0");
+          link.classList.remove("translate-y-0", "opacity-100");
+        });
+
+        // Reset Footer
+        menuFooter?.classList.add("translate-y-8", "opacity-0");
+        menuFooter?.classList.remove("translate-y-0", "opacity-100");
+
+        document.body.style.overflow = "";
+      }
+    }
+
+    button?.addEventListener("click", toggleMenu);
+
+    // Close menu when clicking on a link
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        // Small delay to let the active state show before closing
+        setTimeout(toggleMenu, 100);
+      });
+    });
+  </script>
+</header>
